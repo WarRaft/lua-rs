@@ -84,3 +84,11 @@ fn library_and_other_jass_words_are_plain_names() {
     assert_eq!(kinds("library")[0], TokenKind::Ident("library".into()));
     assert_eq!(kinds("then")[0], TokenKind::Keyword(Kw::Then));
 }
+
+#[test]
+fn a_real_with_a_dot_and_no_digits_after() {
+    assert_eq!(
+        kinds("100. 2.e1 x .. y"),
+        vec![TokenKind::Real(100.0), TokenKind::Real(20.0), TokenKind::Ident("x".into()), TokenKind::Punct(Punct::DotDot), TokenKind::Ident("y".into()), TokenKind::Eof]
+    );
+}

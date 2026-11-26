@@ -3,7 +3,8 @@ use parser_rs::{LexSpec, NumberSpec, ParseError, Punct};
 
 /// Lua 5.3's lexical rules for the shared [`parser_rs::lexer`]: `--` line
 /// comments and `--[[ ]]` long comments, `"..."`/`'...'`/`[[...]]`
-/// strings, exponents and `.5` reals, and Lua's operator set.
+/// strings, exponents, `.5` and `100.` reals (as Lua reads them: Castle
+/// Revival's `GetRandomReal(0.01, 100.)`), and Lua's operator set.
 pub const SPEC: LexSpec = LexSpec {
     keywords: LUA_KEYWORDS,
     line_comment: "--",
@@ -12,6 +13,7 @@ pub const SPEC: LexSpec = LexSpec {
     numbers: NumberSpec {
         exponent: true,
         leading_dot: true,
+        trailing_dot: true,
         ..LexSpec::BASE.numbers
     },
     puncts: &[
