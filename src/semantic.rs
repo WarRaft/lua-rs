@@ -76,6 +76,7 @@ fn occurrence(t: &Token, name: &str, kind: K, declaration: bool, scope: SymScope
         scope,
         namespace: String::new(),
         qualifier: None,
+        public: None,
     }
 }
 
