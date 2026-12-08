@@ -4,6 +4,7 @@
 //! README for the shared design).
 
 pub mod ast;
+pub mod fix;
 pub mod html;
 pub mod lexer;
 pub mod lint;

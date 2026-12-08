@@ -32,6 +32,10 @@ parser here follows).
 - **Never reported as unused:** parameters, loop variables, names starting
   with `_`.
 
+## Quick fixes
+
+`fix::actions(src, from, to)`: the editor's light bulb, `parser_rs::quickfix`'s with this crate's tree and lint: an empty `else`, an unused local whose value is a literal or a name, removed with its line.
+
 ## Status
 
 Not yet: hex float literals (`0x1p4`); overflowing decimal integers are an
