@@ -3,6 +3,7 @@
 //! `zinc-rs`; everything not Lua-specific comes from `parser-rs` (see its
 //! README for the shared design).
 
+pub mod blocks;
 pub mod ast;
 pub mod fix;
 pub mod html;

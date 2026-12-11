@@ -41,6 +41,14 @@ parser here follows).
 Not yet: hex float literals (`0x1p4`); overflowing decimal integers are an
 error rather than becoming floats.
 
+
+## Blocks
+
+`blocks::blocks(src)`: Lua's blocks (`parser_rs::blocks::Block`) by its
+tokens, `function`, `if` (`elseif`, `else` its parts), `do`, `while` and `for` (from their word) to `end`, `repeat` to `until`: the editor's folds and declarations' ends come from
+them. `blocks::close_after(src, line)`: what a line broken after `line`
+closes (its `end`, `until`) and what the line lacks (`then` after an `if`, `do` after a `while` / `for`).
+
 ## Reference: lint
 
 - **Errors:** `break` outside a loop (a function body isn't inside the loop
