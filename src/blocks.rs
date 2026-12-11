@@ -46,10 +46,12 @@ pub fn blocks(src: &str) -> Vec<Block> {
 /// ([`parser_rs::blocks::to_close`]): its left-open block's `end` (a
 /// `repeat`'s `until`), and the `then` an `if` / `elseif` lacks, the `do`
 /// a `while` / `for` lacks, after the line's last token.
-pub fn close_after(src: &str, line: usize) -> Option<Close> {
-    let all = blocks(src);
-    let closer = parser_rs::blocks::to_close(&all, line).map(|b| b.closer);
-    let lexed = tokenize_lossy(src, &crate::lexer::SPEC);
+///
+/// `blocks` are the file's ([`blocks`], worked out once a version), `text`
+/// is line `line`'s own: only it is lexed.
+pub fn close_after(blocks: &[Block], text: &str, line: usize) -> Option<Close> {
+    let closer = parser_rs::blocks::to_close(blocks, line).map(|b| b.closer);
+    let lexed = parser_rs::lexer::tokenize_lossy_at(text, &crate::lexer::SPEC, line);
     let here = parser_rs::blocks::line_tokens(&lexed.tokens, line);
     let insert = parser_rs::blocks::lacking(&here, &[Kw::If, Kw::ElseIf], Kw::Then, " then")
         .or_else(|| parser_rs::blocks::lacking(&here, &[Kw::While, Kw::For], Kw::Do, " do"));

@@ -9,7 +9,7 @@ fn blocks_by_their_words() {
 
 #[test]
 fn what_enter_closes() {
-    let close = |src: &str, line| close_after(src, line);
+    let close = |src: &str, line: usize| close_after(&blocks(src), src.lines().nth(line - 1).unwrap_or(""), line);
     assert_eq!(close("function f()\n", 1), Some(Close { closer: Some("end"), insert: None }));
     assert_eq!(close("function f()\n    if a\n    \nend\n", 2), Some(Close { closer: Some("end"), insert: Some((9, " then")) }));
     assert_eq!(close("function f()\n    while x\n    \nend\n", 2), Some(Close { closer: Some("end"), insert: Some((12, " do")) }));
