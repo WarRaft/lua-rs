@@ -36,11 +36,11 @@ pub fn blocks(src: &str) -> Vec<Block> {
             Kw::End | Kw::Until => {
                 let want = |o: &str| (o == "repeat") == (kw == Kw::Until);
                 if let Some(k) = stack.iter().rposition(|&b| want(out[b].opener)) {
-                    for &b in &stack[k + 1..] {
+                    for &b in &stack[k..] {
                         out[b].until = t.line;
+                        out[b].stop = (t.line, t.col);
                     }
                     out[stack[k]].end = Some(t.line);
-                    out[stack[k]].until = t.line;
                     stack.truncate(k);
                 }
                 None
@@ -50,7 +50,7 @@ pub fn blocks(src: &str) -> Vec<Block> {
         if let Some((opener, (line, col))) = open {
             let closer = if opener == "repeat" { "until" } else { "end" };
             stack.push(out.len());
-            out.push(Block { opener, closer, line, col, head: (line, col), parts: Vec::new(), end: None, until: past });
+            out.push(Block { opener, closer, line, col, head: (line, col), parts: Vec::new(), end: None, until: past, stop: (past, 0) });
         }
     }
     out
