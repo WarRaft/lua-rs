@@ -14,7 +14,7 @@ parser here follows).
   html_snapshot` regenerates HTML goldens.
 - **CLI:** `cargo run -- file.lua` (lint); `--ast`, `--dot`, `--html`.
 - **Lint config:** rule ids, defaults (`infinite-loop` off) and `[lint]` in
-  `wc3.bni` are in the [wc3-rs README](../wc3-rs/README.md#lint).
+  `wc3.bni` are in the [wc3-rs README](../wc3-rs/docs/lint.md).
 
 ## Rules
 
